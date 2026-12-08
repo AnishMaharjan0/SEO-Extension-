@@ -9,7 +9,7 @@
   // Bumped with manifest.json. The popup compares this with its own copy so it
   // can detect a content script that is still running from an older install
   // (extension updated but the inspected tab was never reloaded).
-  const CONTENT_SCRIPT_VERSION = "1.4.1";
+  const CONTENT_SCRIPT_VERSION = "1.4.2";
 
   if (window.__SEO_INSPECTOR_CONTENT_VERSION__ === CONTENT_SCRIPT_VERSION) {
     return;

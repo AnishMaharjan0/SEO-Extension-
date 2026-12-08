@@ -7,7 +7,7 @@
 document.addEventListener("DOMContentLoaded", init);
 
 // Must match CONTENT_SCRIPT_VERSION in content.js.
-const EXPECTED_CONTENT_VERSION = "1.4.1";
+const EXPECTED_CONTENT_VERSION = "1.4.2";
 
 const state = {
   tabId: null,
@@ -61,6 +61,18 @@ async function init() {
 
   renderEverything();
   void loadDiscoveryFiles(false);
+  renderFooterVersion();
+}
+
+function renderFooterVersion() {
+  const node = document.getElementById("footer-version");
+  if (!node) return;
+
+  try {
+    node.textContent = `v${chrome.runtime.getManifest().version}`;
+  } catch {
+    node.textContent = "";
+  }
 }
 
 function bindTabs() {
