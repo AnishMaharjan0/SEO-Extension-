@@ -1,5 +1,5 @@
 /* ===========================================================================
-   SEO Inspector Pro — Popup styles
+   SerpNexa — Popup styles
    One token system. One 1px border per surface. Every flex/grid child that
    holds text gets min-width:0 so long URLs and titles can never spill out.
    ========================================================================= */
@@ -144,6 +144,14 @@ svg {
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-tagline {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .brand-sub {
@@ -285,6 +293,11 @@ svg {
   color: var(--primary);
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.app-footer-tagline {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .app-footer-by {

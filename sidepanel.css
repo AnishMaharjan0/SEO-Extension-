@@ -1,5 +1,5 @@
 /* ===========================================================================
-   SEO Inspector Pro — Side panel styles
+   SerpNexa — Side panel styles
    Same token system as the popup. Sections are the only bordered surfaces;
    list rows are soft chips so no two borders ever sit on top of each other.
    ========================================================================= */
@@ -124,6 +124,14 @@ svg {
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-tagline {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .sidepanel-header-actions {

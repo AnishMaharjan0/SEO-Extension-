@@ -6,7 +6,7 @@ try {
   const scripts = Array.from(document.querySelectorAll('script'))
     .filter(s => s.src && s.src.includes('content.js'));
   
-  console.log('=== SEO Inspector Pro Diagnostic ===');
+  console.log('=== SerpNexa Diagnostic ===');
   console.log('Content scripts found:', scripts.length);
   
   // Check for message passing

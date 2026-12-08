@@ -1,5 +1,5 @@
 /**
- * Popup Script for SEO Inspector Pro
+ * Popup Script for SerpNexa
  * Requests the page analysis from the content script, renders every tab and
  * handles settings / exports.
  */
@@ -951,7 +951,7 @@ function buildReportText() {
   const stack = analysis.technologies;
 
   return [
-    "SEO Inspector Pro — page report",
+    "SerpNexa — page report",
     `URL: ${analysis.pageUrl}`,
     `Domain: ${analysis.domain}`,
     `Title (${analysis.metaTitleChars} chars): ${analysis.metaTitle}`,

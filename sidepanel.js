@@ -1,5 +1,5 @@
 /**
- * Side Panel Script for SEO Inspector Pro
+ * Side Panel Script for SerpNexa
  * Requests the analysis from the active tab's content script and renders it.
  * All page-derived strings are inserted with textContent so page markup can
  * never be injected into the extension UI.

@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "SEO Inspector Pro",
-  "description": "A comprehensive SEO Chrome extension for on-page audits, content and readability analysis, Core Web Vitals, schema visualization, social previews, technical SEO, SERP analysis, competitor research, and content structure extraction",
+  "name": "SerpNexa – Website SEO Analyzer",
+  "short_name": "SerpNexa",
+  "description": "SerpNexa – Website SEO Analyzer: on-page audits, content and readability analysis, Core Web Vitals, schema visualization, social previews, technical SEO, SERP analysis, competitor research, and content structure extraction",
   "version": "1.4.2",
   "minimum_chrome_version": "116",
   "permissions": [

@@ -1,5 +1,5 @@
 /**
- * Content Script for SEO Inspector Pro
+ * Content Script for SerpNexa
  * Extracts all SEO data from webpages and communicates with background/popup
  */
 
@@ -3286,7 +3286,7 @@ function startAnalysis() {
   try {
     analyzePage();
   } catch (error) {
-    console.warn("[SEO Inspector Pro] Analysis failed:", error);
+    console.warn("[SerpNexa] Analysis failed:", error);
   }
 }
 

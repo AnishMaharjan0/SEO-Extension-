@@ -1,5 +1,5 @@
 /**
- * Background Service Worker for SEO Inspector Pro
+ * Background Service Worker for SerpNexa
  * Handles extension events, storage, context menus and message passing
  * between the popup / side panel and the content script.
  */

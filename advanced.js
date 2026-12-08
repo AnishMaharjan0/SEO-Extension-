@@ -1,5 +1,5 @@
 /**
- * Advanced renderers for SEO Inspector Pro.
+ * Advanced renderers for SerpNexa.
  *
  * Loaded after popup.js. Provides the social preview, technology stack,
  * hreflang table, schema helpers and the crawl tools (HTTP headers, raw
