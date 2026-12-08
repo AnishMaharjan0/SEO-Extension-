@@ -257,12 +257,12 @@ svg {
   }
 }
 
-/* Persistent footer — product + author + version, visible on every tab */
+/* Persistent footer — product + author, visible on every tab */
 .app-footer {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px;
   min-width: 0;
   padding: 7px 16px;
@@ -271,6 +271,7 @@ svg {
   color: var(--text-faint);
   font-size: 10.5px;
   line-height: 1.4;
+  text-align: center;
 }
 
 .app-footer-text {
@@ -288,18 +289,6 @@ svg {
 
 .app-footer-by {
   color: var(--text-faint);
-}
-
-.app-footer-version {
-  flex: 0 0 auto;
-  padding: 1px 6px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--text-faint);
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.02em;
 }
 
 /* ---------------------------------------------------------------------------

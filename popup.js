@@ -61,18 +61,6 @@ async function init() {
 
   renderEverything();
   void loadDiscoveryFiles(false);
-  renderFooterVersion();
-}
-
-function renderFooterVersion() {
-  const node = document.getElementById("footer-version");
-  if (!node) return;
-
-  try {
-    node.textContent = `v${chrome.runtime.getManifest().version}`;
-  } catch {
-    node.textContent = "";
-  }
 }
 
 function bindTabs() {
