@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Inspector Pro — Schema, Social &amp; Technical Test Page</title>
+  <meta name="description" content="A local test page for SEO Inspector Pro: schema markup, Open Graph, X cards, hreflang, microdata, RDFa, technology fingerprints, headings, links and images.">
+  <meta name="robots" content="index, follow">
+  <meta name="generator" content="WordPress 6.7">
+
+  <link rel="canonical" href="https://example.com/seo-test">
+
+  <!-- Social sharing tags -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SEO Inspector Pro — Schema, Social &amp; Technical Test Page">
+  <meta property="og:description" content="A local test page for schema markup, Open Graph, X cards, hreflang, microdata, RDFa and technology detection.">
+  <meta property="og:image" content="https://example.com/images/seo-inspector-pro-cover.png">
+  <meta property="og:image:alt" content="SEO Inspector Pro social card">
+  <meta property="og:url" content="https://example.com/seo-test">
+  <meta property="og:site_name" content="SEO Inspector Pro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEO Inspector Pro — Schema, Social &amp; Technical Test Page">
+  <meta name="twitter:description" content="A local test page for schema markup, Open Graph, X cards and hreflang validation.">
+  <meta name="twitter:image" content="https://example.com/images/seo-inspector-pro-cover.png">
+
+  <!-- Hreflang: complete pair, a relative URL, a duplicate and an invalid code -->
+  <link rel="alternate" hreflang="en" href="test-page.html">
+  <link rel="alternate" hreflang="de" href="https://example.com/de/seo-test">
+  <link rel="alternate" hreflang="fr-FR" href="https://example.com/fr/seo-test">
+  <link rel="alternate" hreflang="en" href="https://example.com/seo-test">
+  <link rel="alternate" hreflang="en_US" href="https://example.com/en-us/seo-test">
+  <link rel="alternate" hreflang="x-default" href="https://example.com/">
+
+  <!-- Technology fingerprints (never executed, still visible in the markup) -->
+  <script type="text/plain" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script type="text/plain" src="https://www.googletagmanager.com/gtag/js?id=G-TEST123"></script>
+  <!-- stack: wp-content/themes, bootstrap.min.css, fonts.googleapis.com, cdn.jsdelivr.net -->
+
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px 40px; color: #1f2937; line-height: 1.55; }
+    .header { border-bottom: 2px solid #e5e7eb; padding-bottom: 18px; margin-bottom: 22px; }
+    .section { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; }
+    .section:last-of-type { border-bottom: none; }
+    h1, h2, h3, h4, h5, h6 { color: #111827; line-height: 1.25; }
+    .meta-info div { margin: 5px 0; }
+    .keyword-list { background: #f3f4f6; padding: 14px 16px; border-radius: 8px; }
+    .keyword-list span { margin-right: 10px; display: inline-block; }
+    .product { border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; max-width: 420px; }
+    .product img { border-radius: 6px; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+
+  <!-- Structured data: a complete Article, a FAQ page and a breadcrumb list -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "SEO Inspector Pro — Schema, Social & Technical Test Page",
+    "description": "A local fixture that exercises every panel of the extension.",
+    "image": "https://example.com/images/seo-inspector-pro-cover.png",
+    "datePublished": "2026-02-01T09:00:00+00:00",
+    "dateModified": "2026-12-08T10:00:00+00:00",
+    "author": {
+      "@type": "Person",
+      "name": "Jane Doe",
+      "url": "https://example.com/author/jane",
+      "jobTitle": "Technical SEO Consultant"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SEO Inspector Pro",
+      "url": "https://example.com"
+    },
+    "mainEntityOfPage": "https://example.com/seo-test"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does the schema visualizer show?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every JSON-LD, microdata and RDFa entity, its nested values, and the required or recommended properties that are missing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the extension need an API key?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All analysis runs locally in the page and popup."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/" },
+      { "@type": "ListItem", "position": 2, "name": "SEO Inspector Pro", "item": "https://example.com/seo-inspector-pro" },
+      { "@type": "ListItem", "position": 3, "name": "Test page" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SEO Inspector Pro",
+    "description": "Chrome extension for on-page SEO analysis",
+    "url": "https://example.com/seo-inspector-pro"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Test Page for SEO Inspector Pro</h1>
+    <p>Open the extension on this page to exercise every tab: Overview, SERP, Social, Headings, Hidden, Schema, Links, Images, Technical, Content, Stack, Competitors and Settings.</p>
+  </div>
+
+  <div class="section">
+    <h2>On-Page SEO Test</h2>
+    <div class="meta-info">
+      <div><strong>Page URL:</strong> <span id="test-url">https://example.com/seo-test</span></div>
+      <div><strong>Domain:</strong> <span id="test-domain">example.com</span></div>
+      <div><strong>Meta Title:</strong> <span id="test-title">SEO Inspector Pro — Schema, Social &amp; Technical Test Page</span></div>
+      <div><strong>Meta Description:</strong> <span id="test-desc">A local test page for schema markup, Open Graph, X cards, hreflang, microdata, RDFa, headings, links and images.</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Headings Structure</h2>
+    <h1 id="test-h1">Main Heading One — SEO Inspector Pro Features</h1>
+    <h2 id="test-h2-1">On-Page SEO Capabilities</h2>
+    <h2 id="test-h2-2">Technical SEO Analysis</h2>
+    <h3 id="test-h3-1">Heading Extraction</h3>
+    <h3 id="test-h3-2">Issue Detection</h3>
+    <h2 id="test-h2-3">Content Structure</h2>
+    <p>This page tests the heading extraction functionality of the SEO Inspector Pro Chrome extension.</p>
+    <h4>Level four heading</h4>
+    <h5>Level five heading</h5>
+    <h6>Level six heading</h6>
+  </div>
+
+  <div class="section">
+    <h2>Content Test</h2>
+    <p>This is a paragraph with some SEO content for testing word count, keyword frequency, and semantic analysis. The extension should be able to extract the main content, calculate word counts, identify keywords, and analyze the semantic structure of the page content.</p>
+    <p>Additional paragraph content to ensure sufficient text for analysis. This paragraph contains additional words to test the content extraction and semantic analysis capabilities of the SEO Inspector Pro extension.</p>
+    <p>Keyword testing: SEO, Chrome, extension, analysis, extraction, content, structure, audit, tools, professional, features, capabilities, schema, hreflang, open graph, technology detection.</p>
+    <div class="keyword-list">
+      <span>keyword one</span><span>keyword two</span><span>keyword three</span>
+      <span>schema markup</span><span>social preview</span><span>hreflang</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Links Test</h2>
+    <p>Test links:
+      <a href="https://www.google.com">External Link</a> |
+      <a href="/page2">Relative Link</a> |
+      <a href="#">Empty Link</a> |
+      <a href="https://example.com/noopener" target="_blank">New tab link</a>
+    </p>
+    <p>Image link test: <a href="https://example.com/image.jpg"><img src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2240%22%20height=%2240%22%3E" alt="Test Image"></a></p>
+  </div>
+
+  <div class="section">
+    <h2>Images Test</h2>
+    <img src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22100%22%20height=%22100%22%3E" alt="Test ALT text" width="100" height="100">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22100%22%20height=%22100%22%3E" alt="" width="100" height="100">
+    <p>Decorative image without meaningful ALT text.</p>
+  </div>
+
+  <div class="section">
+    <h2>Microdata Product Test</h2>
+    <div class="product" itemscope itemtype="https://schema.org/Product">
+      <h3 itemprop="name">SEO Inspector Pro — Lifetime Licence</h3>
+      <img itemprop="image" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22120%22%3E" alt="Product image" width="120" height="120">
+      <p itemprop="description">A local fixture product used to test microdata extraction in the schema visualizer.</p>
+      <div itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+        <span itemprop="name">SEO Inspector</span>
+      </div>
+      <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+        <span itemprop="price" content="49.00">$49.00</span>
+        <meta itemprop="priceCurrency" content="USD">
+        <link itemprop="availability" href="https://schema.org/InStock">
+      </div>
+      <div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+        <span itemprop="ratingValue">4.8</span> out of
+        <span itemprop="bestRating">5</span> based on
+        <span itemprop="reviewCount">126</span> reviews
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>RDFa Test</h2>
+    <div vocab="https://schema.org/" typeof="Person">
+      <span property="name">Jane Doe</span>,
+      <span property="jobTitle">Technical SEO Consultant</span> —
+      <a property="url" href="https://example.com/author/jane">author profile</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Hidden Elements Test</h2>
+    <p>The extension should detect these but flag them as hidden.</p>
+    <p style="display: none;">Hidden with display:none</p>
+    <p style="visibility: hidden;">Hidden with visibility:hidden</p>
+    <p hidden>Hidden with the hidden attribute</p>
+    <p aria-hidden="true">Hidden from assistive technology</p>
+    <div style="position: absolute; left: -9999px;">Pushed off screen</div>
+  </div>
+
+  <div class="section">
+    <h2>Technical Notes</h2>
+    <ul>
+      <li>Canonical points at <code>https://example.com/seo-test</code>.</li>
+      <li>Hreflang includes an English self-reference, German, French, a duplicate, an invalid <code>en_US</code> code and <code>x-default</code>.</li>
+      <li>Open Graph and X card tags are complete so the Social tab renders all three previews.</li>
+      <li>JSON-LD covers Article, FAQPage, BreadcrumbList and a deliberately incomplete Organization.</li>
+      <li>Microdata covers Product with Offer, Brand and AggregateRating; RDFa covers a Person.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>SEO Inspector Pro Test Page — generated for extension testing.</p>
+  </footer>
+</body>
+</html>

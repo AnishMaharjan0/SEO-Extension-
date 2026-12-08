@@ -1,0 +1,60 @@
+/* Content script styles - minimal, uses !important only for extension-specific styles */
+.seo-inspector-highlight {
+  outline: 2px solid var(--seo-inspector-highlight-color, #4285F4) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 1px var(--seo-inspector-highlight-color, #4285F4) !important;
+}
+
+/* Highlight classes */
+.seo-inspector-h1 {
+  --seo-inspector-highlight-color: #34a853 !important; /* Green */
+}
+
+.seo-inspector-h2 {
+  --seo-inspector-highlight-color: #fbbc05 !important; /* Orange */
+}
+
+.seo-inspector-h3 {
+  --seo-inspector-highlight-color: #ea4335 !important; /* Red */
+}
+
+.seo-inspector-h4,
+.seo-inspector-h5,
+.seo-inspector-h6 {
+  --seo-inspector-highlight-color: #5f6368 !important; /* Grey */
+}
+
+.seo-inspector-internal-link {
+  --seo-inspector-highlight-color: #34a853 !important;
+  outline-style: solid !important;
+}
+
+.seo-inspector-external-link {
+  --seo-inspector-highlight-color: #ea4335 !important;
+  outline-style: dashed !important;
+}
+
+.seo-inspector-nofollow {
+  --seo-inspector-highlight-color: #ff8f00 !important;
+  outline-style: dotted !important;
+}
+
+.seo-inspector-hidden {
+  --seo-inspector-highlight-color: #ea4335 !important;
+  outline: 2px dashed var(--seo-inspector-highlight-color) !important;
+}
+
+.seo-inspector-image-missing-alt {
+  --seo-inspector-highlight-color: #fbbc05 !important;
+}
+
+/* Focus styles for accessibility */
+.seo-inspector-highlight:focus {
+  outline: 2px solid var(--seo-inspector-highlight-color) !important;
+  outline-offset: 2px !important;
+}
+
+/* Search-result highlight applied by the SERP counter */
+[data-seo-inspector-serp-hit="true"] {
+  border-radius: 8px;
+}

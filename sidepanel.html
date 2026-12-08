@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Inspector Pro - Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sidepanel-container">
+    <!-- Header -->
+    <header class="sidepanel-header">
+      <div class="logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <span class="brand-name">SEO Inspector Pro</span>
+      </div>
+      <div class="sidepanel-header-actions">
+        <button class="icon-btn" id="btn-refresh-sidepanel" title="Refresh analysis" aria-label="Refresh analysis">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 4v6h-6"/>
+            <path d="M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/>
+            <path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+        </button>
+        <button class="close-btn" id="btn-close-sidepanel" aria-label="Close panel">×</button>
+      </div>
+    </header>
+
+    <!-- Main content area -->
+    <main class="sidepanel-main">
+      <!-- Overview Summary -->
+      <section class="summary-section" id="summary-section">
+        <h2>Quick Summary</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-value" id="summary-word-count">--</div>
+            <div class="summary-label">Words</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-value" id="summary-h1-count">--</div>
+            <div class="summary-label">H1s</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-value" id="summary-title-length">--</div>
+            <div class="summary-label">Title chars</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-value" id="summary-desc-length">--</div>
+            <div class="summary-label">Desc chars</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERP Counter -->
+      <section class="serp-section" id="serp-section">
+        <h2>SERP Position Counter</h2>
+        <div class="serp-control-panel">
+          <label>
+            <input type="checkbox" id="serp-sidepanel-toggle" class="serp-checkbox">
+            Enable SERP Counter
+          </label>
+          <span id="sidepanel-serp-status">--</span>
+        </div>
+        <div id="sidepanel-serp-results" class="sidepanel-serp-results">
+          <!-- SERP results will be injected here -->
+        </div>
+      </section>
+
+      <!-- On-Page SEO Overview -->
+      <section class="overview-section" id="overview-section">
+        <h2>On-Page SEO Attributes</h2>
+        <div class="attributes-grid">
+          <div class="attribute-card">
+            <div class="attribute-value" id="attr-page-url">--</div>
+            <div class="attribute-label">Page URL</div>
+          </div>
+          <div class="attribute-card">
+            <div class="attribute-value" id="attr-domain-name">--</div>
+            <div class="attribute-label">Domain</div>
+          </div>
+          <div class="attribute-card">
+            <div class="attribute-value" id="attr-meta-title">--</div>
+            <div class="attribute-label">Meta Title</div>
+          </div>
+          <div class="attribute-card">
+            <div class="attribute-value" id="attr-meta-desc">--</div>
+            <div class="attribute-label">Meta Description</div>
+          </div>
+          <div class="attribute-card">
+            <div class="attribute-value" id="attr-title-chars">--</div>
+            <div class="attribute-label">Title (chars)</div>
+          </div>
+          <div class="attribute-card">
+            <div class="attribute-value" id="attr-desc-chars">--</div>
+            <div class="attribute-label">Description (chars)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Heading Structure -->
+      <section class="headings-section" id="headings-section">
+        <h2>Heading Structure</h2>
+        <div class="headings-summary">
+          <div class="summary-item">
+            <span class="summary-label">Total Headings:</span>
+            <span class="summary-value" id="total-headings">--</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">H1 Count:</span>
+            <span class="summary-value" id="h1-count">--</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">H2 Count:</span>
+            <span class="summary-value" id="h2-count">--</span>
+          </div>
+        </div>
+        <div id="sidepanel-headings-list" class="sidepanel-headings-list">
+          <!-- Headings will be injected here -->
+        </div>
+      </section>
+
+      <!-- Schema Markup -->
+      <section class="schema-section" id="schema-section">
+        <h2>Schema Markup</h2>
+        <div id="sidepanel-schema-entities" class="sidepanel-schema-entities">
+          <!-- Schema entities will be injected here -->
+        </div>
+      </section>
+
+      <!-- Links -->
+      <section class="links-section" id="links-section">
+        <h2>Link Analysis</h2>
+        <div class="links-summary">
+          <div class="summary-item">
+            <span class="summary-label">Internal:</span>
+            <span class="summary-value" id="internal-links">--</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">External:</span>
+            <span class="summary-value" id="external-links">--</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Nofollow:</span>
+            <span class="summary-value" id="nofollow-links">--</span>
+          </div>
+        </div>
+        <div id="sidepanel-links-list" class="sidepanel-links-list">
+          <!-- Links will be injected here -->
+        </div>
+      </section>
+
+      <!-- Images -->
+      <section class="images-section" id="images-section">
+        <h2>Image Analysis</h2>
+        <div id="sidepanel-images-list" class="sidepanel-images-list">
+          <!-- Images will be injected here -->
+        </div>
+      </section>
+
+      <!-- Technical SEO -->
+      <section class="technical-section" id="technical-section">
+        <h2>Technical SEO</h2>
+        <div id="sidepanel-technical-checks" class="sidepanel-technical-checks">
+          <!-- Technical checks will be injected here -->
+        </div>
+      </section>
+
+      <!-- Content Analysis -->
+      <section class="content-section" id="content-section">
+        <h2>Content Metrics</h2>
+        <div class="content-metrics">
+          <div class="metric-row">
+            <span class="metric-label">Word Count:</span>
+            <span class="metric-value" id="content-word-count">--</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Sentence Count:</span>
+            <span class="metric-value" id="sentence-count">--</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Paragraph Count:</span>
+            <span class="metric-value" id="paragraph-count">--</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

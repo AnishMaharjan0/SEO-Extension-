@@ -1,0 +1,23 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Node (test harness installed outside this folder, but just in case)
+node_modules/
+npm-debug.log*
+
+# Build / temp output
+dist/
+*.zip
+*.crx
+*.pem
+
+# Local secrets
+.env
+.env.*

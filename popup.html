@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Inspector Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SEO Inspector Pro</span>
+          <span class="brand-sub" id="header-domain">Analysing current page…</span>
+        </span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-rescan" class="rescan-btn" title="Re-run the page analysis">Rescan</button>
+      </div>
+    </header>
+
+    <!-- Main tab navigation — one row -->
+    <nav class="tabs-nav" role="tablist" aria-label="Analysis sections">
+      <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+      <button class="tab-btn" data-tab="headings" role="tab" aria-selected="false">Headings</button>
+      <button class="tab-btn" data-tab="links" role="tab" aria-selected="false">Links</button>
+      <button class="tab-btn" data-tab="images" role="tab" aria-selected="false">Images</button>
+      <button class="tab-btn" data-tab="content-analysis" role="tab" aria-selected="false">Content</button>
+      <button class="tab-btn" data-tab="schema" role="tab" aria-selected="false">Schema</button>
+      <button class="tab-btn" data-tab="social" role="tab" aria-selected="false">Social</button>
+      <button class="tab-btn" data-tab="performance" role="tab" aria-selected="false">Performance</button>
+      <button class="tab-btn" data-tab="tools" role="tab" aria-selected="false">Tools</button>
+      <button class="tab-btn tab-gear" data-tab="settings" role="tab" aria-selected="false" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- ================= Overview ================= -->
+    <div class="tab-content active" id="tab-overview">
+      <div class="page-head">
+        <div>
+          <h2>Page overview</h2>
+          <p class="page-sub">Health score, key metrics and everything worth fixing first.</p>
+        </div>
+      </div>
+      <div class="loading-state">
+        <span>Loading page analysis…</span>
+      </div>
+      <div id="overview-results" class="results-area">
+        <!-- Overview results are injected here -->
+      </div>
+    </div>
+
+    <!-- ================= Headings ================= -->
+    <div class="tab-content" id="tab-headings">
+      <div class="page-head">
+        <div>
+          <h2>Headings</h2>
+          <p class="page-sub">Outline, hidden text and content depth in one place.</p>
+        </div>
+        <button id="btn-copy-outline" class="small-btn accent" type="button">Copy formatted outline</button>
+      </div>
+
+      <div id="heading-counts" class="heading-counts" aria-label="Heading counts"></div>
+
+      <div class="segmented" role="group" aria-label="Heading view">
+        <button type="button" class="segmented-btn active" data-heading-view="outline">Outline</button>
+        <button type="button" class="segmented-btn" data-heading-view="hidden">Hidden</button>
+      </div>
+
+      <div id="headings-pane" class="view-pane active">
+        <div id="headings-list" class="headings-list">
+          <!-- Headings are injected here -->
+        </div>
+        <div id="headings-issues" class="headings-issues">
+          <!-- Issues are injected here -->
+        </div>
+      </div>
+
+      <div id="hidden-pane" class="view-pane">
+        <p class="panel-hint">
+          Text and headings that exist in the HTML but are hidden from visitors — check them
+          for accidental cloaking.
+        </p>
+        <div id="hidden-elements-list" class="hidden-elements-list">
+          <!-- Hidden elements are injected here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Links ================= -->
+    <div class="tab-content" id="tab-links">
+      <div class="page-head">
+        <div>
+          <h2>Links</h2>
+          <p class="page-sub">Every link on the page — open it or jump to it in one click.</p>
+        </div>
+      </div>
+      <div class="segmented link-segments" role="group" aria-label="Link filter">
+        <button type="button" class="segmented-btn active" data-link-view="all">
+          All <span class="seg-count" id="link-count-all">0</span>
+        </button>
+        <button type="button" class="segmented-btn" data-link-view="internal">
+          Internal <span class="seg-count" id="link-count-internal">0</span>
+        </button>
+        <button type="button" class="segmented-btn" data-link-view="external">
+          External <span class="seg-count" id="link-count-external">0</span>
+        </button>
+      </div>
+      <div id="links-list" class="link-cards">
+        <!-- Links are injected here -->
+      </div>
+    </div>
+
+    <!-- ================= Images ================= -->
+    <div class="tab-content" id="tab-images">
+      <div class="page-head">
+        <div>
+          <h2>Images</h2>
+          <p class="page-sub">Alt text, dimensions, format and lazy loading.</p>
+        </div>
+      </div>
+      <div id="image-stats" class="stat-row"></div>
+      <div class="segmented" role="group" aria-label="Image filter">
+        <button type="button" class="segmented-btn active" data-image-view="all">All</button>
+        <button type="button" class="segmented-btn" data-image-view="missing">Missing ALT</button>
+        <button type="button" class="segmented-btn" data-image-view="lazy">Lazy</button>
+      </div>
+      <div id="images-list" class="images-list">
+        <!-- Images are injected here -->
+      </div>
+    </div>
+
+    <!-- ================= Content analysis ================= -->
+    <div class="tab-content" id="tab-content-analysis">
+      <div class="page-head">
+        <div>
+          <h2>Content analysis</h2>
+          <p class="page-sub">Readability, keyword use, thin-content signals and heading relevance.</p>
+        </div>
+      </div>
+
+      <div class="content-controls">
+        <label class="inline-field">
+          <span>Focus keyword</span>
+          <input type="text" id="keyword-input" class="keyword-input" placeholder="e.g. running shoes">
+        </label>
+      </div>
+
+      <div id="content-analysis" class="content-analysis">
+        <!-- Content analysis is injected here -->
+      </div>
+    </div>
+
+    <!-- ================= Schema ================= -->
+    <div class="tab-content" id="tab-schema">
+      <div class="page-head">
+        <div>
+          <h2>Schema</h2>
+          <p class="page-sub">Structured data, validation and hreflang annotations.</p>
+        </div>
+      </div>
+
+      <div class="schema-controls">
+        <div class="segmented" role="group" aria-label="Schema view">
+          <button type="button" class="segmented-btn active" data-schema-view="visual">Visualizer</button>
+          <button type="button" class="segmented-btn" data-schema-view="raw">Raw JSON</button>
+          <button type="button" class="segmented-btn" data-schema-view="hreflang">Hreflang</button>
+        </div>
+        <div class="format-chips">
+          <label class="chip-check">
+            <input type="checkbox" id="schema-json-ld" checked>
+            JSON-LD
+          </label>
+          <label class="chip-check">
+            <input type="checkbox" id="schema-microdata" checked>
+            Microdata
+          </label>
+          <label class="chip-check">
+            <input type="checkbox" id="schema-rdfa" checked>
+            RDFa
+          </label>
+        </div>
+      </div>
+
+      <div id="schema-visual-pane" class="view-pane active">
+        <div id="schema-summary" class="schema-summary"></div>
+        <div id="schema-entities" class="schema-entities">
+          <!-- Schema entities are injected here -->
+        </div>
+      </div>
+
+      <div id="schema-raw-pane" class="view-pane">
+        <div id="schema-raw" class="schema-raw"></div>
+      </div>
+
+      <div id="schema-hreflang-pane" class="view-pane">
+        <div class="panel-head">
+          <h3>Hreflang annotations</h3>
+          <span id="hreflang-count" class="badge">0 tags</span>
+        </div>
+        <div id="hreflang-output" class="hreflang-output"></div>
+      </div>
+    </div>
+
+    <!-- ================= Social ================= -->
+    <div class="tab-content" id="tab-social">
+      <div class="page-head">
+        <div>
+          <h2>Social sharing</h2>
+          <p class="page-sub">How this page looks on Google, Facebook, LinkedIn and X.</p>
+        </div>
+      </div>
+
+      <div id="social-summary" class="social-summary"></div>
+
+      <div class="social-preview-grid">
+        <div class="preview-col">
+          <div class="preview-label">Google <span class="preview-badge" id="badge-google"></span></div>
+          <div id="preview-google" class="preview-slot"></div>
+        </div>
+        <div class="preview-col">
+          <div class="preview-label">Facebook / LinkedIn <span class="preview-badge" id="badge-og"></span></div>
+          <div id="preview-og" class="preview-slot"></div>
+        </div>
+        <div class="preview-col">
+          <div class="preview-label">X (Twitter) <span class="preview-badge" id="badge-x"></span></div>
+          <div id="preview-x" class="preview-slot"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Social tag checks</h3>
+          <button id="btn-copy-social" class="small-btn" type="button">Copy tags</button>
+        </div>
+        <div id="social-checks" class="social-checks"></div>
+      </div>
+    </div>
+
+    <!-- ================= Performance ================= -->
+    <div class="tab-content" id="tab-performance">
+      <div class="page-head">
+        <div>
+          <h2>Performance</h2>
+          <p class="page-sub">Core Web Vitals, page weight, large images and render-blocking files.</p>
+        </div>
+        <button id="btn-refresh-performance" class="small-btn" type="button">Refresh</button>
+      </div>
+
+      <div id="performance-results" class="content-analysis">
+        <!-- Performance analysis is injected here -->
+      </div>
+    </div>
+
+    <!-- ================= Tools ================= -->
+    <div class="tab-content" id="tab-tools">
+      <div class="page-head">
+        <div>
+          <h2>Tools</h2>
+          <p class="page-sub">Indexing checks, technology stack, crawler view and search tools.</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Indexing &amp; technical checks</h3>
+        </div>
+        <div class="technical-checks">
+          <div class="check-item">
+            <span class="check-title">Canonical URL</span>
+            <span class="check-status" id="canonical-status">Loading…</span>
+          </div>
+          <div class="check-item">
+            <span class="check-title">Meta robots</span>
+            <span class="check-status" id="robots-status">Loading…</span>
+          </div>
+          <div class="check-item">
+            <span class="check-title">X-Robots-Tag</span>
+            <span class="check-status" id="xrobots-status">Loading…</span>
+          </div>
+          <div class="check-item">
+            <span class="check-title">HTTPS</span>
+            <span class="check-status" id="https-status">Loading…</span>
+          </div>
+          <div class="check-item">
+            <span class="check-title">Redirect chains</span>
+            <span class="check-status" id="redirects-status">Loading…</span>
+          </div>
+          <div class="check-item">
+            <span class="check-title">Hreflang</span>
+            <span class="check-status" id="hreflang-status">Loading…</span>
+          </div>
+          <div class="check-item">
+            <span class="check-title">Viewport</span>
+            <span class="check-status" id="viewport-status">Loading…</span>
+          </div>
+          <div class="check-item">
+            <span class="check-title">Rendered content</span>
+            <span class="check-status" id="rendered-status">Loading…</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Technology stack</h3>
+        </div>
+        <div id="stack-summary" class="stack-summary"></div>
+        <div id="stack-groups" class="stack-groups"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>HTML vs rendered</h3>
+          <div class="panel-actions">
+            <button id="btn-source-diff" class="small-btn" type="button">Compare</button>
+          </div>
+        </div>
+        <div id="source-output" class="source-output"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>HTTP response &amp; headers</h3>
+          <div class="panel-actions">
+            <button id="btn-fetch-headers" class="small-btn" type="button">Fetch headers</button>
+          </div>
+        </div>
+        <div id="headers-output" class="headers-output"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Discovery files</h3>
+          <div class="panel-actions">
+            <button id="btn-refresh-discovery" class="small-btn accent" type="button">Refresh</button>
+          </div>
+        </div>
+        <p class="panel-hint">
+          robots.txt and the sitemap are fetched by the extension itself, so they work on
+          sites that block the popup.
+        </p>
+        <div id="discovery-files" class="discovery-files">
+          <!-- robots.txt and sitemap rows are injected here -->
+        </div>
+        <div class="panel-actions discovery-detail-actions">
+          <button id="btn-robots" class="small-btn" type="button">Show robots.txt</button>
+          <button id="btn-sitemap" class="small-btn" type="button">Show sitemap</button>
+        </div>
+        <div id="crawl-files-output" class="crawl-files-output"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Open in Google tools</h3>
+          <div class="panel-actions">
+            <button id="btn-pagespeed" class="small-btn" type="button">PageSpeed</button>
+            <button id="btn-rich-results" class="small-btn" type="button">Rich results</button>
+            <button id="btn-index-status" class="small-btn" type="button">Index status</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Compare pages</h3>
+          <div class="panel-actions">
+            <button id="btn-add-competitor" class="small-btn" type="button">Add competitor</button>
+          </div>
+        </div>
+        <span id="competitor-count" class="panel-hint">0 competitors added</span>
+        <div id="competitor-list" class="competitor-list">
+          <!-- Competitor list is injected here -->
+        </div>
+        <div id="comparison-table" class="comparison-table">
+          <!-- Comparison table is injected here -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= Settings ================= -->
+    <div class="tab-content" id="tab-settings">
+      <div class="page-head">
+        <div>
+          <h2>Settings</h2>
+          <p class="page-sub">Appearance and the side panel.</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h3>Appearance</h3>
+        <div class="setting-row">
+          <label>
+            <input type="checkbox" id="dark-mode" class="setting-checkbox">
+            Dark mode
+          </label>
+        </div>
+        <div class="setting-row">
+          <label>
+            <input type="checkbox" id="auto-refresh" class="setting-checkbox">
+            Auto-refresh when the page changes
+          </label>
+        </div>
+        <div class="setting-row">
+          <button id="btn-open-sidepanel" class="small-btn" type="button">Open side panel</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="export-utils.js"></script>
+  <script src="advanced.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

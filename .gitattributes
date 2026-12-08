@@ -1,0 +1,10 @@
+# Normalize line endings so the repo is identical on every machine.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
